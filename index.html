@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"> <!-- Кодировка для русского текста -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация под телефон -->
+  <meta name="theme-color" content="#d7193f"> <!-- Цвет панели браузера -->
+  <title>Калькулятор любви ❤️</title> <!-- Название вкладки -->
+  <link rel="stylesheet" href="style.css"> <!-- Подключаем стили -->
+</head>
+<body>
+  <main class="app"> <!-- Основной контейнер -->
+    <section class="calculator"> <!-- Карточка калькулятора -->
+      <div class="eyebrow">LOVE CALCULATOR</div> <!-- Небольшая надпись -->
+      <h1>Калькулятор любви</h1> <!-- Заголовок -->
+      <p class="subtitle">Узнайте, что говорит формула чувств ❤️</p> <!-- Подзаголовок -->
+
+      <div class="heart-wrap"> <!-- Область сердца -->
+        <div class="heart" aria-hidden="true">♥</div> <!-- Большое сердце -->
+        <div class="heart-caption">LOVE</div> <!-- Подпись под сердцем -->
+      </div>
+
+      <form id="loveForm"> <!-- Форма расчёта -->
+        <label for="names">Введите два или три имени</label> <!-- Подпись поля -->
+        <input id="names" name="names" type="text" autocomplete="off"
+               placeholder="Например: Никита Терен" maxlength="100" required> <!-- Поле имён -->
+        <button type="submit" class="calculate-button">Рассчитать любовь</button> <!-- Кнопка -->
+      </form>
+
+      <section id="result" class="result" aria-live="polite" hidden> <!-- Результат -->
+        <div id="percentage" class="percentage">0%</div> <!-- Процент или текст -->
+        <p id="message" class="result-message"></p> <!-- Пояснение -->
+      </section>
+
+      <p id="error" class="error" role="alert"></p> <!-- Сообщение об ошибке -->
+    </section>
+
+    <section class="history-card"> <!-- История расчётов -->
+      <div class="history-heading">
+        <h2>История расчётов</h2> <!-- Заголовок истории -->
+        <button id="clearHistory" class="clear-button" type="button">Очистить</button> <!-- Очистка -->
+      </div>
+      <ul id="historyList" class="history-list"></ul> <!-- Список результатов -->
+      <p id="emptyHistory" class="empty-history">Здесь пока ничего нет.</p> <!-- Пустая история -->
+    </section>
+
+    <footer>Результаты — развлекательный расчёт по именам, а не настоящая оценка отношений.</footer> <!-- Примечание -->
+  </main>
+  <script src="script.js"></script> <!-- Подключаем логику -->
+</body>
+</html>

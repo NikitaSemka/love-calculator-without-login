@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap'); /* Шрифт */
+
+:root { /* Основные цвета */
+  font-family: 'Nunito', Arial, sans-serif; /* Шрифт сайта */
+  color: #fff; /* Цвет текста */
+  background: #b51235; /* Запасной фон */
+}
+
+* { box-sizing: border-box; } /* Учитываем отступы в размерах */
+
+body { /* Страница */
+  min-height: 100vh; /* Высота на весь экран */
+  margin: 0; /* Убираем стандартный отступ */
+  padding: 32px 16px; /* Отступы по краям */
+  display: grid; /* Включаем сетку */
+  place-items: center; /* Центрируем содержимое */
+  background: radial-gradient(circle at 50% 10%, #fa526d 0, #d7193f 42%, #8f0d2c 100%); /* Красный градиент */
+}
+
+.app { width: min(100%, 520px); } /* Ширина приложения */
+
+.calculator, .history-card { /* Общий стиль карточек */
+  border: 1px solid rgba(255,255,255,.22); /* Тонкая рамка */
+  border-radius: 26px; /* Скруглённые углы */
+  background: rgba(255,255,255,.12); /* Полупрозрачный фон */
+  box-shadow: 0 18px 55px rgba(65,0,20,.22); /* Тень */
+  backdrop-filter: blur(12px); /* Размытие фона */
+}
+
+.calculator { padding: 32px 28px 28px; text-align: center; } /* Карточка калькулятора */
+.eyebrow { font-size: 11px; font-weight: 900; letter-spacing: 4px; opacity: .8; } /* Верхняя надпись */
+h1 { margin: 9px 0 4px; font-size: clamp(27px, 6vw, 36px); line-height: 1.15; } /* Главный заголовок */
+.subtitle { margin: 8px 0 0; opacity: .86; } /* Подзаголовок */
+
+.heart-wrap { position: relative; width: 170px; height: 150px; margin: 12px auto 15px; } /* Область сердца */
+.heart { /* Само сердце */
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #fff; font-size: 142px; line-height: 1;
+  text-shadow: 0 8px 28px rgba(90,0,25,.25);
+  animation: pulse 1.5s ease-in-out infinite; /* Лёгкая пульсация */
+}
+.heart-caption { position: absolute; top: 72px; left: 0; right: 0; font-size: 11px; font-weight: 900; letter-spacing: 4px; color: #d7193f; } /* Текст на сердце */
+
+form { display: grid; gap: 11px; text-align: left; } /* Форма */
+label { font-size: 14px; font-weight: 800; } /* Подпись поля */
+input { /* Поле ввода */
+  width: 100%; border: 2px solid transparent; border-radius: 14px;
+  padding: 15px 16px; outline: none; font: inherit; font-size: 16px;
+  color: #4b1422; background: #fff;
+}
+input:focus { border-color: #ffb7c5; box-shadow: 0 0 0 4px rgba(255,255,255,.15); } /* Фокус поля */
+.calculate-button { /* Главная кнопка */
+  border: 0; border-radius: 14px; padding: 15px;
+  color: #c3143b; background: #fff; font: inherit; font-weight: 900;
+  cursor: pointer; transition: transform .18s, box-shadow .18s;
+}
+.calculate-button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(70,0,20,.2); } /* Наведение */
+.calculate-button:active { transform: translateY(0); } /* Нажатие */
+
+.result { margin-top: 22px; padding: 18px; border-radius: 18px; background: rgba(90,0,25,.2); } /* Блок результата */
+.percentage { font-size: clamp(34px, 9vw, 48px); font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; } /* Число результата */
+.result-message { margin: 8px 0 0; font-weight: 700; } /* Текст результата */
+.error { min-height: 20px; margin: 12px 0 0; color: #fff1a8; font-size: 13px; font-weight: 800; } /* Ошибка */
+
+.history-card { margin-top: 18px; padding: 20px 22px; } /* Карточка истории */
+.history-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; } /* Заголовок и кнопка */
+h2 { margin: 0; font-size: 18px; } /* Заголовок истории */
+.clear-button { border: 1px solid rgba(255,255,255,.45); border-radius: 10px; padding: 7px 11px; color: #fff; background: transparent; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; } /* Кнопка очистки */
+.clear-button:hover { background: rgba(255,255,255,.12); } /* Наведение на очистку */
+.history-list { display: grid; gap: 8px; margin: 15px 0 0; padding: 0; list-style: none; } /* Список */
+.history-item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 11px; background: rgba(255,255,255,.1); font-size: 13px; } /* Элемент истории */
+.history-names { overflow-wrap: anywhere; } /* Имена */
+.history-value { flex: 0 0 auto; font-weight: 900; } /* Процент в истории */
+.empty-history { margin: 15px 0 2px; opacity: .72; font-size: 13px; } /* Пустая история */
+footer { margin: 17px 8px 0; text-align: center; opacity: .72; font-size: 11px; line-height: 1.5; } /* Нижнее примечание */
+
+@keyframes pulse { /* Анимация пульса */
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+@media (max-width: 420px) { /* Настройки для узких экранов */
+  body { padding: 18px 12px; }
+  .calculator { padding: 27px 19px 22px; }
+  .history-card { padding: 17px; }
+}
